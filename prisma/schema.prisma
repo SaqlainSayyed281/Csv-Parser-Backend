@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Trade {
+  id           String    @id @default(uuid())
+  symbol       String
+  side         TradeSide
+  quantity     Float
+  price        Float
+  totalAmount  Float
+  currency     String
+  executedAt   DateTime
+  broker       String
+  rawData      Json
+  createdAt    DateTime  @default(now())
+}
+
+enum TradeSide {
+  BUY
+  SELL
+}
